@@ -8,7 +8,7 @@ unit module Math::NumberTheory::ContinuedFraction;
 #==========================================================
 
 #| Reconstruct a number from the list of its generalized continued fraction terms.
-our proto sub from-generalized-continued-fraction(@a, @b) is export {*}
+our proto sub from-generalized-continued-fraction(@a, @b, :$n is copy = Whatever) is export {*}
 multi sub from-generalized-continued-fraction(@a, @b, :$n is copy = Whatever) {
     die 'The named argument $n is expected to be a non-negative integer or Whatever.'
     unless $n.isa(Whatever) || $n ~~ Int:D && $n ≥ 0;
